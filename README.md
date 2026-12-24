@@ -1,4 +1,6 @@
 # 🎓 Student Information System (SIS)
+Link - https://kumawatvikash3121-del.github.io/SIS/
+Netlify link - https://sisbyvikash.netlify.app
 
 ## 📌 About the Project
 The **Student Information System (SIS)** is a student record management project developed using C programming and web technologies. It helps manage student information in an organized way.
