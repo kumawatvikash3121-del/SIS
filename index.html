@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vikash Kumawat</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="sub">Student Information System</h1>
+            <p class="m">C Programming Project - By - Vikash Kumawat - <span>BCA 1 Semester - Dezyne &Eacute;cole College</span></p>
+        </div>
+        <div class="main">
+            <div class="left-panel">
+                <h2>Program List</h2>
+                <ul>
+                    <li><a href="#" onclick="loadFile('programs/program0.c', 0)">Full Source Code</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program1.c', 1)">Header & Structure</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program2.c', 2)">Main</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program3.c', 3)">ADD Student</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program4.c', 4)">Show Student</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program5.c', 5)">Search Student</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program6.c', 6)">Modify Student</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program7.c', 7)">Delete Student</a></li>
+                    <li><a href="#" onclick="loadFile('programs/program8.c', 8)">Recycle Data</a></li>
+                </ul>
+            </div>
+            <div class="right-panel">
+                <h2 id="filename">Select a program</h2>
+                <h3>Code</h3>
+                <pre id="code">// Choose Program From <strong>Program List</strong></pre>
+                <!-- <h3>Output</h3>
+                <pre id="output">Output...</pre> -->
+            </div>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Vikash Kumawat. All rights reserved.</p>
+        </div>
+    </div>
+
+<script>
+var titles = [
+    "Full Source Code",
+    "Header & Structure",
+    "Main Module",
+    "ADD Student Module",
+    "Show Student Module",
+    "Search Student Module",
+    "Modify Student Module",
+    "Delete Student Module",
+    "Recycle Data Module"
+];
+
+function loadFile(filename, index) {
+    fetch(filename)
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Cannot load " + filename);
+            }
+            return response.text();
+        })
+        .then(data => {
+            document.getElementById("filename").textContent = titles[index];
+            document.getElementById("code").textContent = data;
+        })
+        .catch(error => {
+            document.getElementById("code").textContent = error.message;
+        });
+    
+    // fetch("outputs/out" + index + ".txt")
+    // .then(response => {
+    //     if (!response.ok)
+    //         throw new Error("File Not Found");
+    //     return response.text();
+    // })
+    // .then(data => {
+    //     document.getElementById("output").textContent =
+    //         data;
+    // })
+    // .catch(error => {
+    //     document.getElementById("output").textContent =
+    //         error.message;
+    // });
+
+}
+</script>
+</body>
+</html>
